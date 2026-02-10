@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wanderlust Travels - Explore Breathtaking Destinations</title>
+    <meta name="description"
+        content="Discover unforgettable adventures with Wanderlust Travels. Book trips to Paris, Tokyo, Bali, and more. Affordable vacation packages and itineraries.">
+    <meta name="keywords"
+        content="travel destinations, adventure trips, vacation packages, Paris France, Tokyo Japan, Bali Indonesia, travel itineraries">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top" role="navigation" aria-label="Main navigation">
+        <div class="container">
+            <a class="navbar-brand" href="#" aria-label="Wanderlust Travels - Home"><img src="images/logo.jpg"
+                    alt="Wanderlust Travels Logo" class="navbar-logo"> Wanderlust Travels</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#home"><i class="fas fa-home"></i> Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#gallery"><i class="fas fa-images"></i> Gallery</a>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="#destinations"><i class="fas fa-map-marked-alt"></i>
+                            Destinations</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button"
+                            data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="fas fa-ellipsis-h"></i> Discover+
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                            <li><a class="dropdown-item" href="#top-rated"><i class="fas fa-star"></i> Top Rated</a>
+                            </li>
+                            <li><a class="dropdown-item" href="#packages"><i class="fas fa-suitcase"></i> Packages</a>
+                            </li>
+                            <li><a class="dropdown-item" href="#testimonials"><i class="fas fa-comments"></i>
+                                    Testimonials</a></li>
+                            <li><a class="dropdown-item" href="#stories"><i class="fas fa-book"></i> Stories</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="#map"><i class="fas fa-map"></i> Map</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact"><i class="fas fa-envelope"></i> Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Slider Section -->
+    <section id="home" class="hero-slider">
+        <div class="carousel slide" data-bs-ride="carousel" id="heroCarousel">
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                    <div class="slide-bg" style="background-image: url('images/mountain.jpg');"></div>
+                    <div class="carousel-caption animate-caption">
+                        <div class="caption-content">
+                            <div class="animated-icon">
+                                <i class="fas fa-mountain"></i>
+                            </div>
+                            <h1 class="slide-title">Mountain Adventures</h1>
+                            <p class="slide-description">Conquer the peaks and experience breathtaking views.</p>
+                            <div class="slide-features">
+                                <span class="feature-tag"><i class="fas fa-hiking"></i> Hiking</span>
+                                <span class="feature-tag"><i class="fas fa-camera"></i> Photography</span>
+                                <span class="feature-tag"><i class="fas fa-utensils"></i> Local Cuisine</span>
+                            </div>
+                            <a href="#" class="btn custom-btn animate-btn"
+                                onclick="selectDestination('Global Explorer'); return false;">Book Now <i
+                                    class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <div class="slide-bg" style="background-image: url('images/beach.jpg');"></div>
+                    <div class="carousel-caption animate-caption">
+                        <div class="caption-content">
+                            <div class="animated-icon">
+                                <i class="fas fa-umbrella-beach"></i>
+                            </div>
+                            <h1 class="slide-title">Beach Paradise</h1>
+                            <p class="slide-description">Relax on pristine beaches with crystal-clear waters.</p>
+                            <div class="slide-features">
+                                <span class="feature-tag"><i class="fas fa-swimmer"></i> Swimming</span>
+                                <span class="feature-tag"><i class="fas fa-sun"></i> Sunbathing</span>
+                                <span class="feature-tag"><i class="fas fa-cocktail"></i> Beach Bars</span>
+                            </div>
+                            <a href="#" class="btn custom-btn animate-btn"
+                                onclick="selectDestination('Maldives Escape'); return false;">Book Now <i
+                                    class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <div class="slide-bg" style="background-image: url('images/city.jpg');"></div>
+                    <div class="carousel-caption animate-caption">
+                        <div class="caption-content">
+                            <div class="animated-icon">
+                                <i class="fas fa-city"></i>
+                            </div>
+                            <h1 class="slide-title">City Exploration</h1>
+                            <p class="slide-description">Discover vibrant cultures and urban adventures.</p>
+                            <div class="slide-features">
+                                <span class="feature-tag"><i class="fas fa-landmark"></i> Landmarks</span>
+                                <span class="feature-tag"><i class="fas fa-shopping-bag"></i> Shopping</span>
+                                <span class="feature-tag"><i class="fas fa-utensils"></i> Street Food</span>
+                            </div>
+                            <a href="#" class="btn custom-btn animate-btn"
+                                onclick="selectDestination('Tokyo Adventure'); return false;">Book Now <i
+                                    class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <div class="slide-bg" style="background-image: url('images/paris.jpg');"></div>
+                    <div class="carousel-caption animate-caption">
+                        <div class="caption-content">
+                            <div class="animated-icon">
+                                <i class="fas fa-heart"></i>
+                            </div>
+                            <h1 class="slide-title">Paris Romance</h1>
+                            <p class="slide-description">Experience the magic of the City of Light.</p>
+                            <div class="slide-features">
+                                <span class="feature-tag"><i class="fas fa-heart"></i> Romance</span>
+                                <span class="feature-tag"><i class="fas fa-palette"></i> Art & Culture</span>
+                                <span class="feature-tag"><i class="fas fa-coffee"></i> Cafes</span>
+                            </div>
+                            <a href="#" class="btn custom-btn animate-btn"
+                                onclick="selectDestination('Paris Romance'); return false;">Book Now <i
+                                    class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <div class="slide-bg" style="background-image: url('images/bali.jpg');"></div>
+                    <div class="carousel-caption animate-caption">
+                        <div class="caption-content">
+                            <div class="animated-icon">
+                                <i class="fas fa-spa"></i>
+                            </div>
+                            <h1 class="slide-title">Bali Paradise</h1>
+                            <p class="slide-description">Tropical paradise with beaches and temples.</p>
+                            <div class="slide-features">
+                                <span class="feature-tag"><i class="fas fa-yoga"></i> Wellness</span>
+                                <span class="feature-tag"><i class="fas fa-temple"></i> Temples</span>
+                                <span class="feature-tag"><i class="fas fa-leaf"></i> Nature</span>
+                            </div>
+                            <a href="#" class="btn custom-btn animate-btn"
+                                onclick="selectDestination('Bali Paradise'); return false;">Book Now <i
+                                    class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <div class="slide-bg" style="background-image: url('images/tokyo.jpg');"></div>
+                    <div class="carousel-caption animate-caption">
+                        <div class="caption-content">
+                            <div class="animated-icon">
+                                <i class="fas fa-torii-gate"></i>
+                            </div>
+                            <h1 class="slide-title">Tokyo Adventure</h1>
+                            <p class="slide-description">Dive into the vibrant culture of modern Japan.</p>
+                            <div class="slide-features">
+                                <span class="feature-tag"><i class="fas fa-robot"></i> Technology</span>
+                                <span class="feature-tag"><i class="fas fa-bowl-food"></i> Cuisine</span>
+                                <span class="feature-tag"><i class="fas fa-shopping-cart"></i> Shopping</span>
+                            </div>
+                            <a href="#booking" class="btn custom-btn animate-btn"
+                                onclick="selectDestination('Tokyo Adventure')">Book Now <i
+                                    class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active"
+                    aria-current="true" aria-label="Slide 1"></button>
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="3" aria-label="Slide 4"></button>
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="4" aria-label="Slide 5"></button>
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="5" aria-label="Slide 6"></button>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Next</span>
+            </button>
+        </div>
+
+    </section>
+
+    <!-- Photo Gallery Section -->
+    <section id="gallery" class="py-5" data-aos="fade-up">
+        <div class="container">
+            <h2 class="text-center mb-5" data-aos="fade-down">Photo Gallery</h2>
+            <div class="row">
+                <div class="col-lg-4 col-md-6 col-sm-6 col-12 mb-4">
+                    <img src="images/paris.jpg" alt="Paris" class="img-fluid rounded" loading="lazy">
+                </div>
+                <div class="col-lg-4 col-md-6 col-sm-6 col-12 mb-4">
+                    <img src="images/tokyo.jpg" alt="Tokyo" class="img-fluid rounded" loading="lazy">
+                </div>
+                <div class="col-lg-4 col-md-6 col-sm-6 col-12 mb-4">
+                    <img src="images/bali.jpg" alt="Bali" class="img-fluid rounded" loading="lazy">
+                </div>
+                <div class="col-lg-4 col-md-6 col-sm-6 col-12 mb-4">
+                    <img src="images/himalayas.jpg" alt="Mountains" class="img-fluid rounded" loading="lazy">
+                </div>
+                <div class="col-lg-4 col-md-6 col-sm-6 col-12 mb-4">
+                    <img src="images/beach2.jpg" alt="Beach" class="img-fluid rounded" loading="lazy">
+                </div>
+                <div class="col-lg-4 col-md-6 col-sm-6 col-12 mb-4">
+                    <img src="images/city.jpg" alt="City" class="img-fluid rounded" loading="lazy">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Explore Destinations Section -->
+    <section id="destinations" class="py-5 bg-light" data-aos="fade-up">
+        <div class="container">
+            <h2 class="text-center mb-5" data-aos="fade-down" data-aos-delay="200">Explore Destinations</h2>
+            <div class="row">
+                <div class="col-lg-4 col-md-6 col-sm-6 col-12" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="card h-100">
+                        <img src="images/paris.jpg" class="card-img" alt="Paris">
+                        <div class="card-img-overlay d-flex align-items-end">
+                            <div class="card-body text-white">
+                                <h5 class="card-title">Paris, France</h5>
+                                <p class="card-text">The City of Light awaits with romance and culture.</p>
+                                <a href="#" class="btn btn-primary" onclick="selectDestination('Paris Romance')">Book
+                                    Now</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 col-sm-6 col-12" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="card h-100">
+                        <img src="images/tokyo.jpg" class="card-img" alt="Tokyo">
+                        <div class="card-img-overlay d-flex align-items-end">
+                            <div class="card-body text-white">
+                                <h5 class="card-title">Tokyo, Japan</h5>
+                                <p class="card-text">Blend of tradition and modernity in the bustling capital.</p>
+                                <a href="#" class="btn btn-primary" onclick="selectDestination('Tokyo Adventure')">Book
+                                    Now</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 col-sm-6 col-12" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="card h-100">
+                        <img src="images/bali.jpg" class="card-img" alt="Bali">
+                        <div class="card-img-overlay d-flex align-items-end">
+                            <div class="card-body text-white">
+                                <h5 class="card-title">Bali, Indonesia</h5>
+                                <p class="card-text">Tropical paradise with beaches and temples.</p>
+                                <a href="#" class="btn btn-primary" onclick="selectDestination('Bali Paradise')">Book
+                                    Now</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 col-sm-6 col-12" data-aos="zoom-in" data-aos-delay="400">
+                    <div class="card h-100">
+                        <img src="images/himalayas.jpg" class="card-img" alt="Himalayas">
+                        <div class="card-img-overlay d-flex align-items-end">
+                            <div class="card-body text-white">
+                                <h5 class="card-title">Himalayas</h5>
+                                <p class="card-text">Majestic mountains and rich culture.</p>
+                                <a href="#" class="btn btn-primary" onclick="selectDestination('Global Explorer')">Book
+                                    Now</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 col-sm-6 col-12" data-aos="zoom-in" data-aos-delay="500">
+                    <div class="card h-100">
+                        <img src="images/barcelona.jpg" class="card-img" alt="Barcelona">
+                        <div class="card-img-overlay d-flex align-items-end">
+                            <div class="card-body text-white">
+                                <h5 class="card-title">Barcelona, Spain</h5>
+                                <p class="card-text">Vibrant beaches, nightlife, and stunning art architecture.</p>
+                                <a href="#" class="btn btn-primary" onclick="selectDestination('Barcelona Bliss')">Book
+                                    Now</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 col-sm-6 col-12" data-aos="zoom-in" data-aos-delay="600">
+                    <div class="card h-100">
+                        <img src="images/mexico_city.jpg" class="card-img" alt="Mexico City">
+                        <div class="card-img-overlay d-flex align-items-end">
+                            <div class="card-body text-white">
+                                <h5 class="card-title">Mexico City, Mexico</h5>
+                                <p class="card-text">World-class food scene and rich cultural heritage.</p>
+                                <a href="#" class="btn btn-primary"
+                                    onclick="selectDestination('Mexico City Magic')">Book Now</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 col-sm-6 col-12" data-aos="zoom-in" data-aos-delay="700">
+                    <div class="card h-100">
+                        <img src="images/maldives.jpg" class="card-img" alt="Maldives">
+                        <div class="card-img-overlay d-flex align-items-end">
+                            <div class="card-body text-white">
+                                <h5 class="card-title">Maldives</h5>
+                                <p class="card-text">Crystal-clear waters and ultimate relaxation for honeymoons.</p>
+                                <a href="#" class="btn btn-primary" onclick="selectDestination('Maldives Escape')">Book
+                                    Now</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 col-sm-6 col-12" data-aos="zoom-in" data-aos-delay="800">
+                    <div class="card h-100">
+                        <img src="images/seoul.jpg" class="card-img" alt="Seoul">
+                        <div class="card-img-overlay d-flex align-items-end">
+                            <div class="card-body text-white">
+                                <h5 class="card-title">Seoul, South Korea</h5>
+                                <p class="card-text">Fashion, food, nightlife, and endless energy.</p>
+                                <a href="#" class="btn btn-primary" onclick="selectDestination('Asian Adventure')">Book
+                                    Now</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 col-sm-6 col-12" data-aos="zoom-in" data-aos-delay="900">
+                    <div class="card h-100">
+                        <img src="images/istanbul.jpg" class="card-img" alt="Istanbul">
+                        <div class="card-img-overlay d-flex align-items-end">
+                            <div class="card-body text-white">
+                                <h5 class="card-title">Istanbul, Turkey</h5>
+                                <p class="card-text">Layers of history and incredible culinary experiences.</p>
+                                <a href="#" class="btn btn-primary" onclick="selectDestination('Global Explorer')">Book
+                                    Now</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 col-sm-6 col-12" data-aos="zoom-in" data-aos-delay="1000">
+                    <div class="card h-100">
+                        <img src="images/new_zealand.jpg" class="card-img" alt="New Zealand">
+                        <div class="card-img-overlay d-flex align-items-end">
+                            <div class="card-body text-white">
+                                <h5 class="card-title">New Zealand (South Island)</h5>
+                                <p class="card-text">Majestic mountains, lakes, and adrenaline-pumping adventures.</p>
+                                <a href="#" class="btn btn-primary" onclick="selectDestination('Global Explorer')">Book
+                                    Now</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Top Rated Trips Section -->
+    <section id="top-rated" class="py-5" data-aos="fade-up">
+        <div class="container">
+            <h2 class="text-center mb-5" data-aos="fade-down" data-aos-delay="200">Top Rated Trips</h2>
+            <div class="row">
+                <div class="col-lg-4 col-md-6 col-sm-6 col-12">
+                    <div class="card">
+                        <img src="images/paris.jpg" class="card-img-top" alt="Paris Trip">
+                        <div class="card-body">
+                            <h5 class="card-title">Paris Romance</h5>
+                            <p class="card-text">Experience the magic of the City of Light.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <span class="text-warning">★★★★★</span>
+                                    <small class="text-muted">(4.9)</small>
+                                </div>
+                                <a href="#" class="btn btn-primary">View Details</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 col-sm-6 col-12">
+                    <div class="card">
+                        <img src="images/bali.jpg" class="card-img-top" alt="Bali Trip">
+                        <div class="card-body">
+                            <h5 class="card-title">Bali Paradise</h5>
+                            <p class="card-text">Relax in tropical paradise with stunning beaches.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <span class="text-warning">★★★★★</span>
+                                    <small class="text-muted">(4.8)</small>
+                                </div>
+                                <a href="#" class="btn btn-primary">View Details</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 col-sm-6 col-12">
+                    <div class="card">
+                        <img src="images/tokyo.jpg" class="card-img-top" alt="Tokyo Trip">
+                        <div class="card-body">
+                            <h5 class="card-title">Tokyo Adventure</h5>
+                            <p class="card-text">Dive into the vibrant culture of modern Japan.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <span class="text-warning">★★★★★</span>
+                                    <small class="text-muted">(4.7)</small>
+                                </div>
+                                <a href="#" class="btn btn-primary">View Details</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 col-sm-6 col-12">
+                    <div class="card">
+                        <img src="images/barcelona.jpg" class="card-img-top" alt="Barcelona Trip">
+                        <div class="card-body">
+                            <h5 class="card-title">Barcelona Bliss</h5>
+                            <p class="card-text">Experience vibrant beaches and stunning architecture.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <span class="text-warning">★★★★★</span>
+                                    <small class="text-muted">(4.8)</small>
+                                </div>
+                                <a href="#" class="btn btn-primary">View Details</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 col-sm-6 col-12">
+                    <div class="card">
+                        <img src="images/mexico_city.jpg" class="card-img-top" alt="Mexico City Trip">
+                        <div class="card-body">
+                            <h5 class="card-title">Mexico City Magic</h5>
+                            <p class="card-text">Indulge in world-class food and cultural heritage.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <span class="text-warning">★★★★★</span>
+                                    <small class="text-muted">(4.6)</small>
+                                </div>
+                                <a href="#" class="btn btn-primary">View Details</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 col-sm-6 col-12">
+                    <div class="card">
+                        <img src="images/maldives.jpg" class="card-img-top" alt="Maldives Trip">
+                        <div class="card-body">
+                            <h5 class="card-title">Maldives Escape</h5>
+                            <p class="card-text">Ultimate relaxation in crystal-clear waters.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <span class="text-warning">★★★★★</span>
+                                    <small class="text-muted">(4.9)</small>
+                                </div>
+                                <a href="#" class="btn btn-primary">View Details</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Top Packages Section -->
+    <section id="packages" class="py-5 bg-light" data-aos="fade-up">
+        <div class="container">
+            <h2 class="text-center mb-5" data-aos="fade-down" data-aos-delay="200">Top Packages</h2>
+            <div class="row">
+                <div class="col-lg-3 col-md-4 col-sm-6 col-12">
+                    <div class="card">
+                        <img src="images/rome.jpg" class="card-img-top" alt="European Package">
+                        <div class="card-body">
+                            <h5 class="card-title">European Explorer</h5>
+                            <p class="card-text">7 days in Paris, Rome, and Barcelona.</p>
+                            <h4 class="text-primary">$1,299</h4>
+                            <a href="#" class="btn btn-primary">Book Now</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4 col-sm-6 col-12">
+                    <div class="card">
+                        <img src="images/kyoto.jpg" class="card-img-top" alt="Asian Package">
+                        <div class="card-body">
+                            <h5 class="card-title">Asian Adventure</h5>
+                            <p class="card-text">10 days in Tokyo, Kyoto, and Seoul.</p>
+                            <h4 class="text-primary">$1,799</h4>
+                            <a href="#" class="btn btn-primary">Book Now</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4 col-sm-6 col-12">
+                    <div class="card">
+                        <img src="images/phuket.jpg" class="card-img-top" alt="Tropical Package">
+                        <div class="card-body">
+                            <h5 class="card-title">Tropical Paradise</h5>
+                            <p class="card-text">5 days in Bali and Phuket.</p>
+                            <h4 class="text-primary">$899</h4>
+                            <a href="#" class="btn btn-primary">Book Now</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4 col-sm-6 col-12">
+                    <div class="card">
+                        <img src="images/istanbul.jpg" class="card-img-top" alt="Global Package">
+                        <div class="card-body">
+                            <h5 class="card-title">Global Explorer</h5>
+                            <p class="card-text">12 days in Mexico City, Istanbul, and New Zealand.</p>
+                            <h4 class="text-primary">$2,499</h4>
+                            <a href="#" class="btn btn-primary">Book Now</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4 col-sm-6 col-12">
+                    <div class="card">
+                        <img src="images/paris.jpg" class="card-img-top" alt="Paris Package">
+                        <div class="card-body">
+                            <h5 class="card-title">Paris Romance</h5>
+                            <p class="card-text">Experience the magic of the City of Light.</p>
+                            <h4 class="text-primary">$799</h4>
+                            <a href="#" class="btn btn-primary">Book Now</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4 col-sm-6 col-12">
+                    <div class="card">
+                        <img src="images/bali.jpg" class="card-img-top" alt="Bali Package">
+                        <div class="card-body">
+                            <h5 class="card-title">Bali Paradise</h5>
+                            <p class="card-text">Relax in tropical paradise with stunning beaches.</p>
+                            <h4 class="text-primary">$699</h4>
+                            <a href="#" class="btn btn-primary">Book Now</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4 col-sm-6 col-12">
+                    <div class="card">
+                        <img src="images/tokyo.jpg" class="card-img-top" alt="Tokyo Package">
+                        <div class="card-body">
+                            <h5 class="card-title">Tokyo Adventure</h5>
+                            <p class="card-text">Dive into the vibrant culture of modern Japan.</p>
+                            <h4 class="text-primary">$899</h4>
+                            <a href="#" class="btn btn-primary">Book Now</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4 col-sm-6 col-12">
+                    <div class="card">
+                        <img src="images/barcelona.jpg" class="card-img-top" alt="Barcelona Package">
+                        <div class="card-body">
+                            <h5 class="card-title">Barcelona Bliss</h5>
+                            <p class="card-text">Experience vibrant beaches and stunning architecture.</p>
+                            <h4 class="text-primary">$749</h4>
+                            <a href="#" class="btn btn-primary">Book Now</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4 col-sm-6 col-12">
+                    <div class="card">
+                        <img src="images/mexico_city.jpg" class="card-img-top" alt="Mexico City Package">
+                        <div class="card-body">
+                            <h5 class="card-title">Mexico City Magic</h5>
+                            <p class="card-text">Indulge in world-class food and cultural heritage.</p>
+                            <h4 class="text-primary">$649</h4>
+                            <a href="#" class="btn btn-primary">Book Now</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4 col-sm-6 col-12">
+                    <div class="card">
+                        <img src="images/maldives.jpg" class="card-img-top" alt="Maldives Package">
+                        <div class="card-body">
+                            <h5 class="card-title">Maldives Escape</h5>
+                            <p class="card-text">Ultimate relaxation in crystal-clear waters.</p>
+                            <h4 class="text-primary">$1,299</h4>
+                            <a href="#" class="btn btn-primary">Book Now</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Customer Testimonials Section -->
+    <section id="testimonials" class="py-5" data-aos="fade-up">
+        <div class="container">
+            <h2 class="text-center mb-5" data-aos="fade-down" data-aos-delay="200">Customer Testimonials</h2>
+            <div class="row">
+                <div class="col-lg-4 col-md-6 col-sm-6 col-12">
+                    <div class="card">
+                        <div class="card-body">
+                            <p class="card-text">"Wanderlust Travels made our dream vacation unforgettable. The
+                                attention to detail was incredible!"</p>
+                            <div class="d-flex align-items-center">
+                                <img src="images/avatar_john.jpg" alt="John Doe" class="rounded-circle me-3">
+                                <div>
+                                    <h6 class="card-title mb-0">John Doe</h6>
+                                    <small class="text-muted">Adventure Traveler</small>
+                                </div>
+                            </div>
+                            <div class="mt-2">
+                                <span class="text-warning">★★★★★</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 col-sm-6 col-12">
+                    <div class="card">
+                        <div class="card-body">
+                            <p class="card-text">"The Bali package was perfect. Everything was arranged flawlessly.
+                                Highly recommend!"</p>
+                            <div class="d-flex align-items-center">
+                                <img src="images/avatar_js.jpg" alt="Jane Smith" class="rounded-circle me-3">
+                                <div>
+                                    <h6 class="card-title mb-0">Jane Smith</h6>
+                                    <small class="text-muted">Family Traveler</small>
+                                </div>
+                            </div>
+                            <div class="mt-2">
+                                <span class="text-warning">★★★★★</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 col-sm-6 col-12">
+                    <div class="card">
+                        <div class="card-body">
+                            <p class="card-text">"Tokyo adventure exceeded all expectations. The guides were
+                                knowledgeable and friendly."</p>
+                            <div class="d-flex align-items-center">
+                                <img src="images/avatar_mj.jpg" alt="Mike Johnson" class="rounded-circle me-3">
+                                <div>
+                                    <h6 class="card-title mb-0">Mike Johnson</h6>
+                                    <small class="text-muted">Solo Traveler</small>
+                                </div>
+                            </div>
+                            <div class="mt-2">
+                                <span class="text-warning">★★★★★</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Travel Stories Section -->
+    <section id="stories" class="py-5">
+        <div class="container">
+            <h2 class="text-center mb-5">Travel Stories</h2>
+            <div class="row">
+                <div class="col-lg-6 col-md-6 col-sm-12 mb-4">
+                    <div class="card">
+                        <img src="images/france.jpg" class="card-img-top" alt="European Tour">
+                        <div class="card-body">
+                            <h5 class="card-title">7-Day European Tour: Paris to Rome</h5>
+                            <p class="card-text">Experience the romance of Paris and the history of Rome in this
+                                unforgettable journey.</p>
+                            <a href="#" class="btn btn-primary">Read More</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 col-md-6 col-sm-12 mb-4">
+                    <div class="card">
+                        <img src="images/mountain.jpg" class="card-img-top" alt="Himalayan Adventure">
+                        <div class="card-body">
+                            <h5 class="card-title">Adventure in the Himalayas</h5>
+                            <p class="card-text">Trek through majestic mountains and immerse yourself in rich culture.
+                            </p>
+                            <a href="#" class="btn btn-primary">Read More</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 col-md-6 col-sm-12 mb-4">
+                    <div class="card">
+                        <img src="images/caribbean.jpg" class="card-img-top" alt="Caribbean Getaway">
+                        <div class="card-body">
+                            <h5 class="card-title">Beach Getaway: Caribbean Islands</h5>
+                            <p class="card-text">Relax on pristine beaches and enjoy crystal-clear waters in paradise.
+                            </p>
+                            <a href="#" class="btn btn-primary">Read More</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 col-md-6 col-sm-12 mb-4">
+                    <div class="card">
+                        <img src="images/maldives.jpg" class="card-img-top" alt="Maldives Paradise">
+                        <div class="card-body">
+                            <h5 class="card-title">Maldives Paradise</h5>
+                            <p class="card-text">Escape to overwater bungalows and pristine beaches for ultimate
+                                relaxation.</p>
+                            <a href="#" class="btn btn-primary">Read More</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Travel Map and Contact Section -->
+    <section id="map" class="py-5 bg-light" data-aos="fade-up">
+        <div class="container">
+            <h2 class="text-center mb-5" data-aos="fade-down" data-aos-delay="200">Our Travel Destinations</h2>
+            <div class="row">
+                <div class="col-lg-8 col-md-7 col-sm-12">
+                    <div id="travelMap"></div>
+                    <p class="mt-3">Explore our featured destinations around the world. Click on the markers to select a
+                        destination and book your trip.</p>
+                </div>
+                <div class="col-lg-4 col-md-5 col-sm-12" id="contact">
+                    <h3>Contact Us</h3>
+                    <form>
+                        <div class="mb-3">
+                            <label for="name" class="form-label">Name</label>
+                            <input type="text" class="form-control" id="name">
+                            <div class="invalid-feedback">Please provide your name.</div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Email</label>
+                            <input type="email" class="form-control" id="email">
+                            <div class="invalid-feedback">Please provide a valid email address.</div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="message" class="form-label">Inquiry</label>
+                            <textarea class="form-control" id="message" rows="3"></textarea>
+                            <div class="invalid-feedback">Please provide your inquiry message.</div>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Send Inquiry</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Modal -->
+    <div class="modal fade" id="booking" tabindex="-1" aria-labelledby="bookingModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="bookingModalLabel">Book Your Adventure</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="bookingForm">
+                        <div class="mb-3">
+                            <label for="bookingName" class="form-label">Full Name</label>
+                            <input type="text" class="form-control" id="bookingName" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="bookingEmail" class="form-label">Email</label>
+                            <input type="email" class="form-control" id="bookingEmail" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="bookingPhone" class="form-label">Phone</label>
+                            <input type="tel" class="form-control" id="bookingPhone" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="bookingPackage" class="form-label">Select Package</label>
+                            <select class="form-select" id="bookingPackage" required>
+                                <option value="">Choose a package</option>
+                                <option value="European Explorer">European Explorer - $1,299</option>
+                                <option value="Asian Adventure">Asian Adventure - $1,799</option>
+                                <option value="Tropical Paradise">Tropical Paradise - $899</option>
+                                <option value="Global Explorer">Global Explorer - $2,499</option>
+                                <option value="Paris Romance">Paris Romance - $799</option>
+                                <option value="Bali Paradise">Bali Paradise - $699</option>
+                                <option value="Tokyo Adventure">Tokyo Adventure - $899</option>
+                                <option value="Barcelona Bliss">Barcelona Bliss - $749</option>
+                                <option value="Mexico City Magic">Mexico City Magic - $649</option>
+                                <option value="Maldives Escape">Maldives Escape - $1,299</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="bookingDate" class="form-label">Travel Date</label>
+                            <input type="date" class="form-control" id="bookingDate" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="bookingGuests" class="form-label">Number of Guests</label>
+                            <input type="number" class="form-control" id="bookingGuests" min="1" max="10" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="bookingMessage" class="form-label">Special Requests</label>
+                            <textarea class="form-control" id="bookingMessage" rows="3"></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="submit" class="btn btn-primary" form="bookingForm">Submit Booking</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="custom-footer text-white py-5">
+        <div class="container">
+            <div class="row">
+                <!-- Company Info -->
+                <div class="col-lg-3 col-md-6 col-sm-6 col-12">
+                    <img src="images/logo.jpg" alt="Wanderlust Travels Logo" class="footer-logo mb-3">
+                    <h5 class="mb-3">Wanderlust Travels</h5>
+                    <p class="mb-3">Discover unforgettable adventures and create memories that last a lifetime. Your
+                        journey begins with us.</p>
+                    <div class="d-flex">
+                        <a href="#" class="text-white me-3 fs-4"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-white me-3 fs-4"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-white me-3 fs-4"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-white me-3 fs-4"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="col-lg-3 col-md-6 col-sm-6 col-12">
+                    <h5 class="mb-3">Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#home" class="text-white text-decoration-none">Home</a></li>
+                        <li class="mb-2"><a href="#destinations"
+                                class="text-white text-decoration-none">Destinations</a></li>
+                        <li class="mb-2"><a href="#packages" class="text-white text-decoration-none">Packages</a></li>
+                        <li class="mb-2"><a href="#stories" class="text-white text-decoration-none">Travel Stories</a>
+                        </li>
+                        <li class="mb-2"><a href="#contact" class="text-white text-decoration-none">Contact</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Info -->
+                <div class="col-lg-3 col-md-6 col-sm-6 col-12">
+                    <h5 class="mb-3">Contact Info</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><i class="fas fa-map-marker-alt me-2"></i>123 Adventure Street, Travel City
+                        </li>
+                        <li class="mb-2"><i class="fas fa-phone me-2"></i>+1 (555) 123-4567</li>
+                        <li class="mb-2"><i class="fas fa-envelope me-2"></i>info@wanderlusttravels.com</li>
+                        <li class="mb-2"><i class="fas fa-clock me-2"></i>Mon-Fri: 9AM-6PM</li>
+                    </ul>
+                </div>
+
+                <!-- Newsletter -->
+                <div class="col-lg-3 col-md-6 col-sm-6 col-12">
+                    <h5 class="mb-3">Newsletter</h5>
+                    <p class="mb-3">Subscribe to get special offers and travel tips.</p>
+                    <div class="input-group mb-3">
+                        <input type="email" class="form-control" placeholder="Your email" aria-label="Email">
+                        <button class="btn btn-primary" type="button">Subscribe</button>
+                    </div>
+                </div>
+            </div>
+
+            <hr class="my-4">
+
+            <!-- Bottom Footer -->
+            <div class="row">
+                <div class="col-lg-6 col-md-6 col-sm-12">
+                    <p class="mb-0">&copy; 2026 Wanderlust Travels. All rights reserved.<a
+                            href="https://myportfolio-samir.netlify.app/">IDX∞</a></p>
+                </div>
+                <div class="col-lg-6 col-md-6 col-sm-12 text-end">
+                    <a href="#" class="text-white text-decoration-none me-3">Privacy Policy</a>
+                    <a href="#" class="text-white text-decoration-none me-3">Terms of Service</a>
+                    <a href="#" class="text-white text-decoration-none">Cookie Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="script.js"></script>
+    <script>
+        AOS.init({
+            duration: 800,
+            easing: 'ease-in-out',
+            once: true,
+            offset: 100
+        });
+    </script>
+</body>
+
+</html>
